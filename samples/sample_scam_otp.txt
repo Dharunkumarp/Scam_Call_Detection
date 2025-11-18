@@ -1,0 +1,8 @@
+Caller: Hello, I'm from SecureBank fraud team. We noticed suspicious activity and we need to verify your account.
+Victim: Okay.
+Caller: Please read the one-time verification code I just sent to your phone so I can confirm your identity.
+Victim: I didn't receive anything.
+Caller: It's 482901, read it out.
+Caller: Also, please confirm your full card number and the 3-digit code on the back so I can clear the hold.
+Victim: Why do you need that?
+Caller: It's urgent—if you don't give it we will freeze your account and you may lose access.

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Voice Call</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 WebRTC Voice Call</h1>
+            <p class="subtitle">Real-time browser-to-browser voice calling</p>
+        </header>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="section">
+            <div class="card">
+                <h2>Enter Your Name</h2>
+                <input type="text" id="usernameInput" placeholder="Your name..." maxlength="20">
+                <button id="loginBtn" class="btn btn-primary">Join</button>
+            </div>
+        </div>
+
+        <!-- Main Call Interface -->
+        <div id="mainSection" class="section hidden">
+            <div class="user-info">
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Connected</span>
+                </div>
+                <p>Logged in as: <strong id="currentUsername"></strong></p>
+                <p class="user-id">User ID: <span id="currentUserId"></span></p>
+            </div>
+
+            <!-- Available Users -->
+            <div class="card">
+                <h2>Available Users</h2>
+                <div id="usersList" class="users-list">
+                    <p class="empty-state">No other users online</p>
+                </div>
+            </div>
+
+            <!-- Call Controls -->
+            <div class="card">
+                <h2>Call Status</h2>
+                <div id="callStatus" class="call-status">
+                    <p id="callStatusText">Not in call</p>
+                </div>
+                
+                <!-- Scam Detection Display -->
+                <div id="scamDetectionPanel" class="scam-detection-panel">
+                    <h3>🛡️ Scam Detection Monitor</h3>
+                    <div class="risk-display">
+                        <div class="risk-item">
+                            <span class="risk-label">Risk Score:</span>
+                            <span id="riskScore" class="risk-score risk-low">0</span>
+                        </div>
+                        <div class="risk-item">
+                            <span class="risk-label">Status:</span>
+                            <span id="riskStatus" class="risk-status">SAFE</span>
+                        </div>
+                    </div>
+                    <p class="scam-info">AI-powered real-time analysis active during calls</p>
+                </div>
+                
+                <div id="callControls" class="call-controls">
+                    <!-- Microphone Control -->
+                    <button id="muteBtn" class="btn btn-secondary hidden">
+                        <span id="muteIcon">🎤</span> Mute
+                    </button>
+                    
+                    <!-- End Call Button -->
+                    <button id="endCallBtn" class="btn btn-danger hidden">
+                        📞 End Call
+                    </button>
+                </div>
+
+                <!-- Audio Element -->
+                <audio id="remoteAudio" autoplay></audio>
+            </div>
+
+            <!-- Scam Alert Notification -->
+            <div id="scamAlert" class="scam-alert hidden">
+                <div class="scam-alert-content">
+                    <div class="alert-header">
+                        <span class="alert-icon">🚨</span>
+                        <h3>SCAM ALERT!</h3>
+                    </div>
+                    <p id="alertMessage" class="alert-message"></p>
+                    <div class="alert-details">
+                        <strong>Red Flags Detected:</strong>
+                        <p id="alertIndicators"></p>
+                    </div>
+                    <div class="alert-actions">
+                        <button onclick="document.getElementById('scamAlert').classList.add('hidden')" class="btn btn-secondary btn-sm">
+                            Dismiss
+                        </button>
+                        <button onclick="endCall()" class="btn btn-danger">
+                            🛑 End Call Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incoming Call Notification -->
+            <div id="incomingCallNotification" class="notification hidden">
+                <div class="notification-content">
+                    <h3>📞 Incoming Call</h3>
+                    <p><strong id="callerName"></strong> is calling you...</p>
+                    <div class="notification-buttons">
+                        <button id="answerBtn" class="btn btn-success">✅ Answer</button>
+                        <button id="rejectBtn" class="btn btn-danger">❌ Reject</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with WebRTC, Flask-SocketIO, and ❤️</p>
+            <p class="tech-info">Using STUN server: stun.l.google.com:19302</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

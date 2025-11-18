@@ -1,0 +1,17 @@
+{
+  "name": "webrtc-voice-call",
+  "version": "1.0.0",
+  "description": "Real-time WebRTC voice calling application",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py"
+  },
+  "keywords": [
+    "webrtc",
+    "voice-call",
+    "real-time",
+    "socketio"
+  ],
+  "author": "",
+  "license": "MIT"
+}

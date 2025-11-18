@@ -1,0 +1,5 @@
+Caller: Hello Mrs. Rao, this is Dr. Mehta's clinic calling to confirm your appointment tomorrow at 10 AM.
+Receiver: Yes, that's fine. Thank you.
+Caller: Do you need to reschedule or have any special requests?
+Receiver: No, all good. See you then.
+Caller: Great — please bring the referral letter, goodbye.
